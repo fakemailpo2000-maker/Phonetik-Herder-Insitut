@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Phonetik Datenerhebung</title>
+  <script src="/static/script.js" defer></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: darkblue; }
+    .word-row { margin: 10px 0; }
+    button:disabled { opacity: 0.5; }
+    .status { margin-left: 10px; color: green; }
+    .timer { margin-left: 10px; color: red; }
+  </style>
+</head>
+<body>
+  <h1>Phonetik Datenerhebung</h1>
+  <p>Bitte geben Sie Ihren Namen ein und sprechen Sie jedes Wort für 3 Sekunden ein.</p>
+  
+  <label for="username">Name:</label>
+  <input type="text" id="username" placeholder="Ihr Name">
+  <br><br>
+  
+  <div id="word-list">
+    {% for word in words %}
+    <div class="word-row">
+      <span>{{ word }}</span>
+      <button onclick="startRecording('{{ word }}')" disabled>Aufnehmen</button>
+      <span class="timer"></span>
+      <span class="status"></span>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>
